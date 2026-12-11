@@ -2,9 +2,72 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title></title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>LOST SIGNAL | محطة الإشارات</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2b;--line:#1d3850;--cyan:#55e6dc;--green:#9cff9c;--muted:#91a9bb;--white:#edf8ff;--gold:#ffc86b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123451 0,transparent 55%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{max-width:1100px;margin:auto;padding:24px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #18334a}
+.logo{font-weight:900;letter-spacing:2px;color:var(--cyan);font-size:20px}.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-top:5px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:9px 14px;color:var(--green);font-size:12px}
+main{max-width:1100px;margin:30px auto;padding:0 20px}.hero{text-align:center;padding:34px 10px 28px}.eyebrow{color:var(--green);font-size:12px;letter-spacing:2px}.hero h1{font-size:clamp(30px,6vw,56px);margin:14px 0 10px}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);line-height:1.9;max-width:620px;margin:auto}
+.grid{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}.panel{background:linear-gradient(145deg,#102338,#0a1725);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 14px 50px #0003}
+.panel h2{font-size:17px;margin:0 0 16px}.signal{border:1px solid #27516a;background:#071522;border-radius:14px;padding:20px;margin:15px 0;position:relative;overflow:hidden}.signal:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 7px,#55e6dc08 8px);pointer-events:none}
+.signal-top{display:flex;justify-content:space-between;color:var(--green);font-size:11px}.wave{height:70px;display:flex;align-items:center;justify-content:center;gap:4px;margin:12px 0}.wave i{width:3px;border-radius:5px;background:var(--cyan);height:var(--h);opacity:.8;animation:pulse 1.2s ease-in-out infinite alternate}.wave i:nth-child(3n){animation-delay:.3s}.wave i:nth-child(2n){animation-delay:.6s}@keyframes pulse{to{transform:scaleY(.35);opacity:.35}}
+.message{font-size:21px;letter-spacing:4px;text-align:center;color:var(--white);padding:14px 0;direction:ltr}.hint{color:var(--muted);font-size:13px;line-height:1.8}
+input{width:100%;background:#06111d;border:1px solid #2b4a61;border-radius:10px;padding:15px;color:white;font-size:16px;outline:none;margin:10px 0}input:focus{border-color:var(--cyan)}
+button{border:0;border-radius:10px;padding:13px 18px;font-weight:bold;cursor:pointer;font-size:14px;transition:.2s}button:hover{transform:translateY(-2px)}.primary{background:var(--cyan);color:#05202a;width:100%}.secondary{background:#173149;color:var(--white);border:1px solid #2b4a61}.actions{display:flex;gap:9px}.actions button{flex:1}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#081725;border:1px solid var(--line);border-radius:12px;padding:15px}.stat b{display:block;font-size:25px;color:var(--cyan);margin-bottom:5px}.stat small{color:var(--muted)}
+.log{font-family:monospace;color:var(--green);font-size:12px;line-height:2;direction:ltr;text-align:left;margin-top:16px}.notice{min-height:25px;color:var(--gold);font-size:13px;margin:10px 0}.tools{display:flex;flex-wrap:wrap;gap:8px}.tools button{font-size:12px;padding:10px 12px}
+footer{text-align:center;color:#617b8e;font-size:11px;padding:35px 15px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:18px 15px}.hero{padding-top:25px}.panel{padding:17px}.message{font-size:18px}}
+</style>
 </head>
 <body>
-</body>
-</html>
+<header><div class="logo">◉ LOST SIGNAL<small>INDEPENDENT SIGNAL RESEARCH // 01</small></div><div class="pill">● النظام يعمل</div></header>
+<main>
+<section class="hero"><div class="eyebrow">TRANSMISSION DETECTED</div><h1>هل تستطيع فك <span>الإشارة؟</span></h1><p>وصلتنا رسائل غامضة من عالم خيالي. حل الشفرات، اجمع النقاط، وافتح ملفات جديدة. كل شيء هنا لعبة ألغاز، مو جهاز رصد حقيقي.</p></section>
+<div class="grid">
+<section class="panel">
+<h2>⌁ الإشارة الحالية</h2>
+<div class="signal"><div class="signal-top"><span>INCOMING // 00<span id="signalNo">1</span></span><span>● مشفّرة</span></div><div class="wave" id="wave"></div><div class="message" id="cipher">...</div></div>
+<p class="hint" id="clue">حلّل الرسالة واكتب الكلمة السرية باللغة العربية.</p>
+<input id="answer" autocomplete="off" placeholder="اكتب الحل هنا..." aria-label="حل اللغز">
+<div class="actions"><button class="primary" id="submit">فك التشفير</button><button class="secondary" id="hintBtn">تلميح</button></div>
+<div class="notice" id="notice" role="status"></div>
+<div class="tools"><button class="secondary" id="skip">تجاوز الإشارة</button><button class="secondary" id="newRun">إعادة الجولة</button></div>
+</section>
+<aside class="panel">
+<h2>◈ ملف المستكشف</h2><div class="stats"><div class="stat"><b id="points">0</b><small>النقاط</small></div><div class="stat"><b id="solved">0</b><small>إشارات محلولة</small></div><div class="stat"><b id="level">1</b><small>المستوى</small></div><div class="stat"><b id="streak">0</b><small>سلسلة نجاح</small></div></div>
+<h2 style="margin-top:24px">أدوات التحليل</h2><div class="tools"><button class="secondary" id="copy">نسخ الشفرة</button><button class="secondary" id="showRules">قواعد اللعبة</button></div>
+<div class="log" id="log">> CONNECTION ESTABLISHED<br>> WAITING FOR INPUT...<br>> SIGNAL SOURCE: FICTIONAL</div>
+</aside>
+</div>
+</main>
+<footer>LOST SIGNAL © 2026 · تجربة ألغاز خيالية · لا تجمع بيانات موقعك أو معلوماتك الشخصية</footer>
+<script>
+const puzzles=[
+{code:"ق ف ا ر",answer:"افراق",clue:"رتّب الحروف لتكتشف شيئاً نراه في السماء.",hint:"يظهر في الليل وقد يلمع."},
+{code:"ر م ق",answer:"قمر",clue:"ثلاثة أحرف مبعثرة، شيء يرافق الليل.",hint:"ليس نجماً."},
+{code:"ة ر ا ش",answer:"اشارة",clue:"رتّب الحروف لتعرف ما الذي وصل إلى المحطة.",hint:"قد تكون ضوئية أو صوتية."},
+{code:"ب ا ت ك",answer:"كتاب",clue:"شيء يحمل صفحات وحكايات.",hint:"تستطيع قراءته."},
+{code:"م و ج",answer:"موج",clue:"تراه على سطح البحر.",hint:"يرتفع ثم ينخفض."},
+{code:"ة م ج ن",answer:"نجمة",clue:"جسم سماوي يضيء من بعيد.",hint:"تلمع في السماء."}
+];
+let index=0,points=Number(localStorage.lsPoints||0),solved=Number(localStorage.lsSolved||0),streak=0,hinted=false;
+const $=id=>document.getElementById(id);
+for(let i=0;i<42;i++){const b=document.createElement('i');b.style.setProperty('--h',(10+Math.random()*55)+'px');$('wave').appendChild(b)}
+function normalize(s){return s.trim().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s/g,'')}
+function render(){const p=puzzles[index%puzzles.length];$('signalNo').textContent=String(index+1).padStart(2,'0');$('cipher').textContent=p.code;$('clue').textContent=p.clue;$('answer').value='';$('notice').textContent='';hinted=false;update()}
+function update(){$('points').textContent=points;$('solved').textContent=solved;$('level').textContent=1+Math.floor(solved/3);$('streak').textContent=streak;localStorage.lsPoints=points;localStorage.lsSolved=solved}
+function log(t){$('log').innerHTML+='\n> '+t;$('log').scrollTop=$('log').scrollHeight}
+function check(){const p=puzzles[index%puzzles.length];if(normalize($('answer').value)===normalize(p.answer)){points+=hinted?5:10;solved++;streak++;$('notice').textContent='✓ تم فك الإشارة! +' +(hinted?5:10)+' نقاط';log('SIGNAL DECODED // SUCCESS');update();setTimeout(()=>{index++;render()},900)}else{streak=0;$('notice').textContent='الإجابة مو صحيحة. جرّب مرة ثانية.';log('DECODE FAILED // RETRY')}}
+$('submit').onclick=check;$('answer').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+$('hintBtn').onclick=()=>{if(!hinted){$('notice').textContent='تلميح: '+puzzles[index%puzzles.length].hint;hinted=true}else $('notice').textContent='التلميح ظهر بالفعل.'};
+$('skip').onclick=()=>{index++;streak=0;log('SIGNAL SKIPPED');render()};
+$('newRun').onclick=()=>{index=0;streak=0;render();log('NEW SESSION STARTED')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(puzzles[index%puzzles.length].code);$('notice').textContent='تم نسخ الشفرة.'}catch(e){$('notice').textContent='النسخ غير متاح بهذا المتصفح.'}};
+$('showRules').onclick=()=>{$('notice').textContent='كل إشارة لغز حروف. اكتب الكلمة الصحيحة لتحصل على 10 نقاط، أو 5 نقاط بعد استخدام التلميح.'};
+render();
+</script>
+</body></html>
