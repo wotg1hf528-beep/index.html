@@ -1,234 +1,56 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102b25">
-<title>NEXORA REMIND</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b14">
+<title>NEXORA ONE | أدواتك الإبداعية</title>
 <style>
-:root {
- --bg:#091611;--card:#12251d;--green:#83e2a6;
- --text:#f4fff7;--muted:#a7b9ae;--line:#294638;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px;background:#102b20;
- border-bottom:1px solid var(--line);
- display:flex;justify-content:space-between;align-items:center;
-}
-.logo{font-size:22px;font-weight:bold;color:var(--green)}
-main{max-width:700px;margin:auto;padding:15px}
-.hero{
- background:linear-gradient(135deg,#194532,#10241c);
- padding:25px;border-radius:22px;margin:12px 0;
-}
-h1{font-size:27px;margin:10px 0}
-p{color:var(--muted);line-height:1.7}
-.card{
- background:var(--card);padding:18px;
- border:1px solid var(--line);
- border-radius:17px;margin:14px 0;
-}
-h2{font-size:18px}
-input,select{
- width:100%;padding:13px;margin:7px 0;
- border-radius:10px;border:1px solid var(--line);
- background:#091811;color:white;
-}
-button{
- padding:12px 15px;border:0;border-radius:10px;
- background:var(--green);color:#092016;
- font-weight:bold;cursor:pointer;
-}
-.secondary{background:#294638;color:white}
-.delete{background:#542c2c;color:white}
-.item{
- display:flex;align-items:center;gap:10px;
- padding:12px 0;border-bottom:1px solid var(--line);
-}
-.item span{flex:1}
-.item input{width:auto}
-nav{
- position:fixed;bottom:0;left:0;right:0;
- background:#10251d;display:flex;
- justify-content:space-around;padding:10px;
- border-top:1px solid var(--line);
-}
-nav button{background:transparent;color:white;font-size:12px}
-.page{display:none;padding-bottom:75px}
-.page.active{display:block}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#091811;padding:14px;border-radius:12px}
-.stat b{font-size:22px;color:var(--green)}
+:root{--bg:#090b14;--panel:#111626;--panel2:#151d30;--line:#252e45;--text:#f4f6ff;--muted:#9ba7c2;--a:#8b5cf6;--b:#22d3ee;--green:#35d399}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#25205a 0,transparent 38%),radial-gradient(ellipse at 0 30%,#102e43 0,transparent 32%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 0 25px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:.4px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 8px 30px #6d5df055}.pill{border:1px solid #34405d;background:#11182a;color:#b9c5df;padding:8px 13px;border-radius:30px;font-size:12px}
+.hero{padding:35px 0 25px;max-width:760px}.eyebrow{color:#7ee7f7;font-size:13px;font-weight:bold}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.2;margin:12px 0;background:linear-gradient(90deg,#fff,#b8a5ff 55%,#75e8f4);background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;line-height:1.9;margin:0 0 20px}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{padding:10px 14px;border:1px solid var(--line);border-radius:13px;background:#111827aa;color:#c8d3e8;font-size:12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px;gap:10px}.sectionhead h2{font-size:20px;margin:0}.sectionhead span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tool{background:linear-gradient(145deg,#151d30ee,#0e1422ee);border:1px solid var(--line);border-radius:19px;padding:18px;text-align:right;color:var(--text);transition:.2s;min-height:155px}.tool:hover{transform:translateY(-3px);border-color:#7163d7;box-shadow:0 12px 35px #0005}.ico{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#7655d9,#1b9bb5);display:grid;place-items:center;font-size:21px;margin-bottom:13px}.tool b{display:block;font-size:15px;margin-bottom:7px}.tool small{color:var(--muted);line-height:1.7;font-size:12px}
+.panel{margin-top:22px;border:1px solid var(--line);border-radius:22px;background:#101625ee;padding:20px;display:none}.panel.active{display:block}.panel h3{margin:0 0 8px;font-size:20px}.panel p{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 16px}.field{display:block;width:100%;background:#090f1d;border:1px solid #2b3650;color:white;border-radius:12px;padding:13px;margin:9px 0;outline:none}.field:focus{border-color:#8b5cf6}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:12px;padding:12px 17px;background:linear-gradient(100deg,#7957e8,#168da9);color:white;font-weight:bold}.btn.secondary{background:#202a40;border:1px solid #36425e}.output{white-space:pre-wrap;line-height:1.9;background:#090f1d;border:1px dashed #3a4662;padding:14px;border-radius:12px;margin-top:14px;color:#dce7ff;min-height:55px}
+footer{border-top:1px solid var(--line);margin-top:35px;padding:22px 0;color:#8491ad;font-size:12px;line-height:1.8;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.wrap{padding:16px}.hero{padding-top:22px}.top{padding-bottom:10px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr;gap:9px}.tool{padding:13px;min-height:150px}.tool b{font-size:13px}.tool small{font-size:11px}.hero p{font-size:14px}}
 </style>
 </head>
-<body>
-
-<header>
- <div>
-  <div class="logo">NEXORA</div>
-  <small>REMIND SMART SYSTEM</small>
- </div>
- <span>🟢 متصل بالتطبيق</span>
-</header>
-
-<main>
-<section id="home" class="page active">
- <div class="hero">
-  <small style="color:#83e2a6">NEXORA LABS</small>
-  <h1>لا تنسى أي شيء بعد اليوم.</h1>
-  <p>مساعدك الذكي لتذكّر أغراضك ومهامك اليومية.</p>
-  <div class="stats">
-   <div class="stat"><b id="count">0</b><br>الأغراض</div>
-   <div class="stat"><b id="tasksCount">0</b><br>المهام</div>
-  </div>
- </div>
-
- <div class="card">
-  <h2>🚪 فحص قبل المغادرة</h2>
-  <div id="checklist"></div>
-  <button onclick="checkExit()" style="width:100%">فحص أغراضي</button>
- </div>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">N</div><span>NEXORA <span style="color:#8ddff1">ONE</span></span></div><div class="pill">نسخة تجريبية · مجانية</div></header>
+<section class="hero"><div class="eyebrow">✦ مساحة واحدة لأفكار أكبر</div><h1>حوّل فكرتك إلى محتوى يستحق المشاهدة.</h1><p>NEXORA ONE تجمع أدوات صناعة المحتوى والتخطيط والكتابة في واجهة عربية بسيطة. اختَر أداة وابدأ فوراً، بدون تسجيل أو تعقيد.</p><div class="stats"><div class="stat">⚡ أدوات فورية</div><div class="stat">🌐 واجهة عربية</div><div class="stat">🔒 بياناتك على جهازك</div></div></section>
+<div class="sectionhead"><h2>مركز الأدوات</h2><span>اختر الأداة التي تحتاجها</span></div>
+<section class="grid">
+<button class="tool" onclick="openTool('ideas')"><div class="ico">💡</div><b>مولّد أفكار المحتوى</b><small>أفكار منشورات وفيديوهات حسب مجالك.</small></button>
+<button class="tool" onclick="openTool('caption')"><div class="ico">✍️</div><b>كاتب المنشورات</b><small>اكتب وصفاً جذاباً لمنشورك.</small></button>
+<button class="tool" onclick="openTool('script')"><div class="ico">🎬</div><b>مخطط الفيديو</b><small>رتّب بداية الفيديو ومحتواه ونهايته.</small></button>
+<button class="tool" onclick="openTool('name')"><div class="ico">✨</div><b>مولّد أسماء</b><small>اقتراح أسماء لقنوات ومشاريع.</small></button>
+<button class="tool" onclick="openTool('bio')"><div class="ico">👤</div><b>كاتب النبذة</b><small>جهّز نبذة تعريفية لحسابك.</small></button>
+<button class="tool" onclick="openTool('tags')"><div class="ico">#️⃣</div><b>منظّم الهاشتاكات</b><small>أنشئ مجموعة وسوم مرتبطة بموضوعك.</small></button>
 </section>
-
-<section id="items" class="page">
- <div class="card">
-  <h2>🎒 أغراضي</h2>
-  <input id="itemInput" placeholder="اسم الغرض">
-  <button onclick="addItem()">إضافة غرض</button>
-  <div id="itemsList"></div>
- </div>
+<section id="panel" class="panel"><h3 id="toolTitle">الأداة</h3><p id="toolDesc"></p><div id="fields"></div><div class="actions"><button class="btn" id="generate">إنشاء</button><button class="btn secondary" onclick="clearOutput()">مسح</button><button class="btn secondary" onclick="copyOutput()">نسخ النتيجة</button></div><div id="output" class="output">ستظهر النتيجة هنا…</div></section>
+<div class="sectionhead"><h2>خارطة الطريق</h2><span>تطوير تدريجي</span></div>
+<section class="grid">
+<div class="tool" style="cursor:default"><div class="ico">✅</div><b>المرحلة 1 · النسخة الأولية</b><small>واجهة عربية وأدوات تعمل محلياً داخل المتصفح.</small></div>
+<div class="tool" style="cursor:default"><div class="ico">🔧</div><b>المرحلة 2 · التطوير</b><small>تحسين النتائج، حفظ المشاريع، وتجربة المستخدم.</small></div>
+<div class="tool" style="cursor:default"><div class="ico">📈</div><b>المرحلة 3 · النمو</b><small>نشر الموقع، قياس الزيارات، ثم دراسة الإعلانات.</small></div>
 </section>
-
-<section id="tasks" class="page">
- <div class="card">
-  <h2>📅 المهام اليومية</h2>
-  <input id="taskInput" placeholder="اكتب المهمة">
-  <input id="taskTime" type="datetime-local">
-  <button onclick="addTask()">إضافة مهمة</button>
-  <div id="tasksList"></div>
- </div>
-</section>
-
-<section id="device" class="page">
- <div class="card">
-  <h2>📡 جهاز NEXORA</h2>
-  <p id="deviceStatus">الجهاز غير متصل</p>
-  <button onclick="connectBluetooth()">ربط Bluetooth</button>
-  <button class="secondary" onclick="alarm()">تجربة التنبيه</button>
-  <p>ربط الجهاز الحقيقي يحتاج ESP32-C3 وبرمجته بنفس إعدادات التطبيق.</p>
- </div>
-</section>
-
-<section id="settings" class="page">
- <div class="card">
-  <h2>⚙️ الإعدادات</h2>
-  <input id="username" placeholder="اسم المستخدم">
-  <button onclick="saveName()">حفظ الاسم</button>
-  <p>NEXORA REMIND v1.0</p>
-  <p>جميع البيانات تحفظ محلياً على جهازك.</p>
- </div>
-</section>
+<footer><span>© 2026 NEXORA ONE · مشروع تجريبي قابل للتطوير</span><span>ملاحظة: النتائج الحالية مبنية على قوالب محلية وليست اتصالاً بنموذج ذكاء اصطناعي.</span></footer>
 </main>
-
-<nav>
- <button onclick="show('home')">الرئيسية</button>
- <button onclick="show('items')">الأغراض</button>
- <button onclick="show('tasks')">المهام</button>
- <button onclick="show('device')">الجهاز</button>
- <button onclick="show('settings')">الإعدادات</button>
-</nav>
-
 <script>
-const get=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
-let items=get('nx_items',[
- {name:'المفاتيح',done:false},
- {name:'المحفظة',done:false},
- {name:'الحقيبة',done:false}
-]);
-let tasks=get('nx_tasks',[]);
-
-function persist(){
- localStorage.setItem('nx_items',JSON.stringify(items));
- localStorage.setItem('nx_tasks',JSON.stringify(tasks));
- render();
-}
-function show(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
-}
-function addItem(){
- let v=document.getElementById('itemInput').value.trim();
- if(!v)return;
- items.push({name:v,done:false});
- document.getElementById('itemInput').value='';
- persist();
-}
-function removeItem(i){items.splice(i,1);persist()}
-function toggle(i){items[i].done=!items[i].done;persist()}
-function addTask(){
- let v=document.getElementById('taskInput').value.trim();
- if(!v)return;
- tasks.push({name:v,time:document.getElementById('taskTime').value,done:false});
- document.getElementById('taskInput').value='';
- persist();
-}
-function toggleTask(i){tasks[i].done=!tasks[i].done;persist()}
-function removeTask(i){tasks.splice(i,1);persist()}
-function checkExit(){
- let missing=items.filter(x=>!x.done);
- if(!missing.length){alert('كل أغراضك مؤكدة! رحلة موفقة');return}
- alert('راجع الأغراض التالية:\n'+missing.map(x=>'• '+x.name).join('\n'));
- alarm();
-}
-function alarm(){
- try{
-  let c=new AudioContext(),o=c.createOscillator(),g=c.createGain();
-  o.connect(g);g.connect(c.destination);
-  o.frequency.value=850;g.gain.value=.12;
-  o.start();o.stop(c.currentTime+.4);
- }catch(e){alert('تعذر تشغيل الصوت')}
-}
-async function connectBluetooth(){
- if(!navigator.bluetooth){
-  alert('Bluetooth غير مدعوم بهذا المتصفح. جرّب Chrome على Android من موقع HTTPS.');
-  return;
- }
- try{
-  const device=await navigator.bluetooth.requestDevice({acceptAllDevices:true});
-  await device.gatt.connect();
-  document.getElementById('deviceStatus').textContent='تم الاتصال بالجهاز: '+device.name;
- }catch(e){alert('لم يتم الاتصال: '+e.message)}
-}
-function saveName(){
- localStorage.setItem('nx_name',document.getElementById('username').value);
- alert('تم حفظ الاسم');
-}
-function render(){
- document.getElementById('count').textContent=items.length;
- document.getElementById('tasksCount').textContent=tasks.length;
- let html=items.map((x,i)=>`
- <div class="item">
- <input type="checkbox" ${x.done?'checked':''} onchange="toggle(${i})">
- <span style="${x.done?'text-decoration:line-through':''}">${x.name}</span>
- <button class="delete" onclick="removeItem(${i})">حذف</button>
- </div>`).join('');
- document.getElementById('itemsList').innerHTML=html;
- document.getElementById('checklist').innerHTML=html;
- document.getElementById('tasksList').innerHTML=tasks.map((x,i)=>`
- <div class="item">
- <input type="checkbox" ${x.done?'checked':''} onchange="toggleTask(${i})">
- <span>${x.name}<br><small>${x.time||'بدون موعد'}</small></span>
- <button class="delete" onclick="removeTask(${i})">حذف</button>
- </div>`).join('');
-}
-document.getElementById('username').value=localStorage.getItem('nx_name')||'';
-render();
-</script>
-</body>
-</html>
+const configs={
+ideas:{title:'مولّد أفكار المحتوى',desc:'اكتب مجالك والمنصة، وسنقترح لك أفكاراً كبداية.',fields:[['topic','مجال المحتوى','مثلاً: ألعاب، تقنية، طبخ'],['platform','المنصة','مثلاً: تيك توك، يوتيوب، تيليجرام']],run:v=>{let t=v.topic||'مجالك';let p=v.platform||'منصتك';return [`3 أخطاء شائعة في ${t} وكيف تتجنبها`,`جرّبت ${t} لمدة أسبوع: هذه النتيجة`,`5 نصائح للمبتدئين في ${t}`,`الحقيقة التي لا يخبرك بها أحد عن ${t}`,`تحدّي سريع لمتابعي ${p} حول ${t}`,`قبل أن تبدأ في ${t}، شاهد هذا`].map((x,i)=>(i+1)+'. '+x).join('\\n')}},
+caption:{title:'كاتب المنشورات',desc:'أدخل موضوع المنشور واختر النبرة المناسبة.',fields:[['topic','موضوع المنشور','اكتب الموضوع هنا'],['tone','النبرة','حماسي / احترافي / بسيط']],run:v=>{let t=v.topic||'موضوعك';let tone=v.tone||'حماسي';return `✨ ${t}\\n\\n${tone==='احترافي'?'نشارككم اليوم فكرة مهمة حول':tone==='بسيط'?'خلونا نحچي عن':'مستعدين لشي مميز؟ اليوم نحچي عن'} ${t}.\\n\\nشنو رأيكم؟ اكتبوا تجاربكم بالتعليقات 👇\\n\\n#محتوى #إبداع #${safeTag(t)}`}},
+script:{title:'مخطط الفيديو',desc:'أنشئ هيكلاً قصيراً لفيديو قابل للتعديل.',fields:[['topic','موضوع الفيديو','مثلاً: أفضل ألعاب مجانية'],['duration','المدة','30 ثانية']],run:v=>{let t=v.topic||'موضوع الفيديو';return `🎬 مخطط فيديو: ${t}\\n\\n[البداية – أول 3 ثوانٍ]\\nابدأ بسؤال أو معلومة تلفت الانتباه عن ${t}.\\n\\n[المحتوى]\\n1. قدّم الفكرة باختصار.\\n2. اذكر مثالاً واضحاً.\\n3. شارك نصيحة مفيدة.\\n\\n[النهاية]\\nاطلب من المشاهد مشاركة رأيه أو حفظ الفيديو.\\n\\nالمدة المقترحة: ${v.duration||'30 ثانية'}`}},
+name:{title:'مولّد الأسماء',desc:'اكتب نوع المشروع لتحصل على اقتراحات أسماء.',fields:[['topic','نوع المشروع','متجر، قناة ألعاب، تقنية…']],run:v=>{let t=safeTag(v.topic||'مشروع');return ['NEXORA '+t,'VØRAX '+t,'NOVA '+t,'PIXEL '+t,'ORBIT '+t,'LUMIX '+t,'ZENTRA '+t,'VANTA '+t].join('\\n')}},
+bio:{title:'كاتب النبذة',desc:'جهّز نبذة قصيرة لحسابك أو قناتك.',fields:[['name','اسم الحساب','اسمك أو اسم القناة'],['field','مجالك','مثلاً: ألعاب وتقنية'],['goal','ماذا تقدم؟','محتوى مفيد، شروحات…']],run:v=>`${v.name||'اسم الحساب'} | ${v.field||'صانع محتوى'}\\n🚀 ${v.goal||'أشارك محتوى مفيداً وممتعاً'}\\n📩 تابعني لكل جديد.`},
+tags:{title:'منظّم الهاشتاكات',desc:'أنشئ وسوماً أولية مرتبطة بموضوعك.',fields:[['topic','الموضوع','مثلاً: روبلوكس'],['count','عدد الوسوم','8']],run:v=>{let t=safeTag(v.topic||'محتوى');let base=['fyp','viral','explore','creator','arab','tips','new','video','community','trend','learn','daily'];return ['#'+t,...base.slice(0,Math.min(12,Math.max(1,Number(v.count)||8))).map(x=>'#'+x)].join(' ')}}};
+let current='ideas';
+function safeTag(s){return String(s).trim().replace(/[^\u0600-\u06FFa-zA-Z0-9_]/g,'').slice(0,24)||'محتوى'}
+function openTool(id){current=id;let c=configs[id];document.getElementById('toolTitle').textContent=c.title;document.getElementById('toolDesc').textContent=c.desc;document.getElementById('fields').innerHTML=c.fields.map(f=>`<label style="display:block;color:#b9c5df;font-size:12px;margin-top:10px">${f[1]}<input class="field" id="${f[0]}" placeholder="${f[2]}"></label>`).join('');document.getElementById('output').textContent='ستظهر النتيجة هنا…';document.getElementById('panel').classList.add('active');document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'})}
+document.getElementById('generate').onclick=()=>{let c=configs[current],v={};c.fields.forEach(f=>v[f[0]]=document.getElementById(f[0]).value);document.getElementById('output').textContent=c.run(v)};
+function clearOutput(){document.getElementById('output').textContent='ستظهر النتيجة هنا…'}
+async function copyOutput(){let s=document.getElementById('output').textContent;try{await navigator.clipboard.writeText(s);alert('تم نسخ النتيجة')}catch(e){alert('ميزة النسخ غير متاحة في هذا المتصفح. حدّد النص وانسخه يدوياً.')}}
+openTool('ideas');
+</script></body></html>
