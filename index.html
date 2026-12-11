@@ -2,118 +2,56 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07130f">
-<title>LIFECRAFT | اصنع عالماً حياً</title>
+<meta name="theme-color" content="#101827">
+<meta name="description" content="NEXORA TOOLS: أدوات مجانية وسريعة للحساب والكتابة والاختيار العشوائي، تعمل مباشرة من متصفحك.">
+<title>NEXORA TOOLS | أدوات مجانية للجميع</title>
 <style>
-:root{--bg:#07130f;--panel:#10221b;--panel2:#142b21;--line:#294b3a;--mint:#8cf0b2;--lime:#c6f28b;--text:#eff8ed;--muted:#9bb5a2;--gold:#f6cf78}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d4933 0,transparent 55%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-header{max-width:1250px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #244333}
-.brand{font-size:21px;font-weight:900;letter-spacing:2px;color:var(--mint)}.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:5px}
-.status{font-size:12px;color:var(--lime);border:1px solid var(--line);border-radius:30px;padding:9px 13px}
-main{max-width:1250px;margin:25px auto;padding:0 18px}.intro{text-align:center;margin:20px 0 25px}.tag{font-size:11px;letter-spacing:3px;color:var(--mint)}h1{font-size:clamp(30px,5vw,48px);margin:10px 0}.intro p{color:var(--muted);line-height:1.8;margin:0 auto;max-width:650px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px}.panel{background:linear-gradient(145deg,#14291f,#0d1c16);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 16px 45px #0003}.world-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.world-head h2,.panel h2{font-size:16px;margin:0}.world-head span{font-size:11px;color:var(--muted)}
-canvas{width:100%;height:auto;display:block;border:1px solid #355b42;border-radius:13px;background:#244d35;touch-action:manipulation}
-.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.tool{background:#1b3528;color:var(--text);border:1px solid #345641;border-radius:11px;padding:10px 5px;font-size:12px;cursor:pointer}.tool.active{background:#315c40;border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint)}.tool span{display:block;font-size:20px;margin-bottom:5px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:bold;cursor:pointer;font-size:13px}.primary{background:var(--mint);color:#092016}.secondary{background:#203b2d;color:var(--text);border:1px solid #3b5c46}.danger{background:#492a27;color:#ffd8c9;border:1px solid #76433a}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.stat{background:#0a1912;border:1px solid #294535;border-radius:12px;padding:12px}.stat b{display:block;font-size:24px;color:var(--mint)}.stat small{font-size:11px;color:var(--muted)}
-.bar{height:7px;background:#263d30;border-radius:9px;overflow:hidden;margin-top:7px}.bar i{height:100%;display:block;background:var(--mint);width:50%;transition:width .3s}
-.info{color:var(--muted);font-size:12px;line-height:1.8}.feed{background:#091710;border:1px solid #294535;border-radius:11px;padding:10px;height:130px;overflow:auto;font-size:11px;line-height:1.9;color:#b9d2bd;margin-top:12px}
-label{font-size:12px;color:var(--muted)}input[type=range]{width:100%;accent-color:var(--mint);margin:12px 0}
-.toast{min-height:22px;color:var(--gold);font-size:12px;margin-top:8px}
-footer{text-align:center;padding:28px;color:#789381;font-size:11px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.tools{grid-template-columns:repeat(5,1fr)}}
-@media(max-width:480px){main{padding:0 10px}.panel{padding:12px}.tool{font-size:10px}.tool span{font-size:18px}.world-head span{display:none}.actions .btn{flex:1}}
+:root{--bg:#0b1220;--panel:#121e30;--panel2:#17263b;--line:#2a3c54;--text:#eef5ff;--muted:#9fb0c6;--blue:#72a8ff;--cyan:#67e8d4;--gold:#ffd17a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#203c61 0,transparent 55%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{max-width:1120px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263950}.logo{font-size:22px;font-weight:900;letter-spacing:1px;color:var(--cyan)}.logo span{color:white}.nav{display:flex;gap:17px}.nav a{color:var(--muted);text-decoration:none;font-size:13px}.nav a:hover{color:var(--cyan)}
+main{max-width:1120px;margin:28px auto;padding:0 18px}.hero{text-align:center;padding:35px 10px 28px}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--cyan)}h1{font-size:clamp(30px,5vw,48px);margin:9px 0}.hero p{max-width:650px;margin:auto;color:var(--muted)}
+.ad{min-height:92px;border:1px dashed #53647a;border-radius:13px;background:#101a29;display:flex;align-items:center;justify-content:center;text-align:center;color:#8294aa;font-size:12px;margin:20px 0;padding:12px}.ad b{display:block;color:#b7c5d7;font-size:11px;letter-spacing:1px}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:27px 0 14px}.section-title h2{font-size:20px;margin:0}.section-title span{color:var(--muted);font-size:12px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 12px 30px #0002}.card h3{font-size:16px;margin:0 0 5px}.desc{color:var(--muted);font-size:12px;margin:0 0 14px}
+input,textarea{width:100%;background:#0a1422;border:1px solid #344961;border-radius:9px;padding:12px;color:var(--text);font:inherit;font-size:14px;outline:none;margin:5px 0 10px}input:focus,textarea:focus{border-color:var(--blue)}textarea{min-height:94px;resize:vertical}
+label{font-size:12px;color:#c2d1e3}button{border:0;border-radius:9px;background:var(--blue);color:#071323;padding:11px 14px;font-weight:bold;font-size:13px;cursor:pointer}button:hover{filter:brightness(1.1)}.result{min-height:25px;color:var(--cyan);font-size:13px;margin-top:10px;overflow-wrap:anywhere}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.info .card{padding:16px}.info h3{font-size:14px}.info p{font-size:12px;color:var(--muted);margin-bottom:0}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.faq summary{cursor:pointer;font-size:13px;font-weight:bold}.faq p{font-size:12px;color:var(--muted)}
+footer{max-width:1120px;margin:25px auto 0;padding:25px 18px;border-top:1px solid #263950;color:#8092a8;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.tools{grid-template-columns:1fr}.info{grid-template-columns:1fr}.faq{grid-template-columns:1fr}.nav{gap:10px}.nav a{font-size:11px}header{padding:15px}.hero{padding-top:24px}}
 </style>
 </head>
 <body>
-<header><div class="brand">✦ LIFECRAFT<small>BUILD · BALANCE · EVOLVE</small></div><div class="status">● محاكاة كوكبك جاهزة</div></header>
+<header><div class="logo">NEXORA <span>TOOLS</span></div><nav class="nav"><a href="#tools">الأدوات</a><a href="#guide">معلومات</a><a href="#faq">الأسئلة</a></nav></header>
 <main>
-<section class="intro"><div class="tag">YOUR WORLD. YOUR RULES.</div><h1>اصنع عالماً <span style="color:var(--mint)">ينبض بالحياة</span></h1><p>ابدأ بكوكب فارغ، ازرع الحياة، وراقب كيف يتغير نظامك البيئي. قراراتك تصنع توازن العالم أو تخلّ به.</p></section>
-<div class="layout">
-<section class="panel">
-<div class="world-head"><h2>🌍 كوكب أوريون</h2><span id="dayLabel">اليوم 1 · السنة الأولى</span></div>
-<canvas id="world" width="900" height="520" aria-label="عالمك الافتراضي"></canvas>
-<div class="tools" id="tools">
-<button class="tool active" data-kind="plant"><span>🌱</span>نبات</button>
-<button class="tool" data-kind="grazer"><span>🐇</span>عاشب</button>
-<button class="tool" data-kind="predator"><span>🦊</span>مفترس</button>
-<button class="tool" data-kind="water"><span>💧</span>ماء</button>
-<button class="tool" data-kind="rock"><span>🪨</span>صخرة</button>
-</div>
-<div class="actions"><button class="btn primary" id="play">▶ ابدأ الزمن</button><button class="btn secondary" id="step">⏭ يوم واحد</button><button class="btn secondary" id="save">حفظ العالم</button><button class="btn danger" id="reset">عالم جديد</button></div>
-<div class="toast" id="toast">اختر عنصراً ثم اضغط على أي مكان في الكوكب لإضافته.</div>
-</section>
-<aside class="panel">
-<h2>📊 حالة النظام البيئي</h2>
-<div class="stats">
-<div class="stat"><b id="plants">0</b><small>النباتات</small></div><div class="stat"><b id="grazers">0</b><small>الكائنات العاشبة</small></div>
-<div class="stat"><b id="predators">0</b><small>المفترسات</small></div><div class="stat"><b id="water">0</b><small>ينابيع الماء</small></div>
-</div>
-<h2>🌤️ ظروف الكوكب</h2>
-<p class="info">درجة الحرارة <strong id="temp">22°</strong></p><div class="bar"><i id="tempBar"></i></div>
-<p class="info">توازن النظام <strong id="balance">مستقر</strong></p><div class="bar"><i id="balanceBar"></i></div>
-<p class="info">سرعة مرور الأيام</p><input id="speed" type="range" min="1" max="5" value="2">
-<p class="info">اضغط على العناصر لإضافتها. الكائنات تحتاج الغذاء والماء، والمفترسات تعتمد على العواشب. المحاكاة مبسطة ولأغراض اللعب.</p>
-<h2 style="margin-top:17px">📜 سجل الكوكب</h2><div class="feed" id="feed">اليوم 1: تشكل كوكب أوريون. بانتظار أول بذرة حياة...</div>
-</aside>
-</div>
+<section class="hero"><div class="eyebrow">FREE · SIMPLE · USEFUL</div><h1>أدواتك اليومية، <span style="color:var(--cyan)">بمكان واحد</span></h1><p>مجموعة أدوات مجانية وسريعة تساعدك بالحساب والكتابة والاختيار. بدون تسجيل وبدون تحميل برامج.</p></section>
+<div class="ad" aria-label="مساحة إعلانية"><div><b>مساحة إعلانية</b>ستظهر الإعلانات هنا بعد قبول الموقع في شبكة إعلانية.</div></div>
+<section id="tools"><div class="section-title"><h2>🧰 الأدوات المجانية</h2><span>تعمل مباشرة داخل المتصفح</span></div>
+<div class="tools">
+<article class="card"><h3>🧮 حاسبة النسبة المئوية</h3><p class="desc">احسب نسبة رقم من رقم آخر بسهولة.</p><label for="part">القيمة</label><input id="part" type="number" placeholder="مثلاً 25"><label for="whole">من مجموع</label><input id="whole" type="number" placeholder="مثلاً 200"><button id="percentBtn">احسب النسبة</button><div class="result" id="percentResult" aria-live="polite"></div></article>
+<article class="card"><h3>✍️ عدّاد النصوص</h3><p class="desc">اعرف عدد الكلمات والحروف في النص.</p><textarea id="textInput" placeholder="اكتب أو الصق النص هنا..."></textarea><div class="row"><div class="result" id="words">الكلمات: 0</div><div class="result" id="chars">الحروف: 0</div></div><div class="result" id="charsNoSpace">بدون مسافات: 0</div></article>
+<article class="card"><h3>🎲 اختيار عشوائي</h3><p class="desc">اكتب الخيارات، كل خيار بسطر، وخلي الأداة تختار واحداً.</p><textarea id="choices" placeholder="الخيار الأول&#10;الخيار الثاني&#10;الخيار الثالث"></textarea><button id="pickBtn">اختر عشوائياً</button><div class="result" id="pickResult" aria-live="polite"></div></article>
+</div></section>
+<div class="ad"><div><b>مساحة إعلانية</b>مكان مخصص لوحدة إعلانية أفقية.</div></div>
+<section id="guide"><div class="section-title"><h2>📚 شنو تقدم NEXORA TOOLS؟</h2><span>محتوى واضح ومفيد</span></div><div class="info">
+<article class="card"><h3>حساب النسب</h3><p>النسبة المئوية تعبر عن جزء من مئة. اقسم الجزء على المجموع واضرب الناتج في 100 حتى تحصل على النسبة.</p></article>
+<article class="card"><h3>تنظيم الكتابة</h3><p>عداد الكلمات يساعدك تعرف طول موضوعك أو منشورك قبل إرساله، ويحسب الحروف والمسافات بشكل فوري.</p></article>
+<article class="card"><h3>اتخاذ قرار عشوائي</h3><p>لما تحتار بين عدة خيارات بسيطة، اكتبها كل واحدة بسطر واستخدم أداة الاختيار العشوائي.</p></article>
+</div></section>
+<section id="faq"><div class="section-title"><h2>❓ الأسئلة الشائعة</h2></div><div class="faq">
+<details><summary>هل الأدوات مجانية؟</summary><p>نعم، الأدوات الموجودة في هذه الصفحة مجانية ولا تحتاج إلى إنشاء حساب.</p></details>
+<details><summary>هل يتم إرسال النصوص إلى خادم؟</summary><p>لا. الأدوات الحالية تعمل محلياً داخل متصفحك ولا تحتاج إلى رفع النصوص.</p></details>
+<details><summary>هل الموقع يعرض إعلانات حالياً؟</summary><p>المساحات الإعلانية حالياً مجرد أماكن تصميمية. لن تظهر إعلانات حقيقية إلا بعد ربط شبكة إعلانية والحصول على الموافقة.</p></details>
+<details><summary>هل الأرباح مضمونة؟</summary><p>لا. الأرباح تعتمد على قبول الموقع، وعدد الزوار، وموقعهم، وسياسات شبكة الإعلانات.</p></details>
+</div></section>
+<div class="ad"><div><b>مساحة إعلانية</b>مكان مخصص لوحدة إعلانية في نهاية الصفحة.</div></div>
 </main>
-<footer>LIFECRAFT · محاكاة خيالية مستقلة · يتم حفظ عالمك على هذا الجهاز فقط</footer>
+<footer><span>© 2026 NEXORA TOOLS · جميع الحقوق محفوظة</span><span>أدوات مجانية للاستخدام اليومي</span></footer>
 <script>
-const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');
-const W=900,H=520,emoji={plant:'🌱',grazer:'🐇',predator:'🦊',water:'💧',rock:'🪨'};
-let items=[],selected='plant',day=1,running=false,timer=null,temp=22,feedLines=['اليوم 1: تشكل كوكب أوريون. بانتظار أول بذرة حياة...'];
 const $=id=>document.getElementById(id);
-function add(kind,x,y){items.push({kind,x,y,age:0,hunger:0,phase:Math.random()*6.28});log('تمت إضافة '+({plant:'نبات',grazer:'كائن عاشب',predator:'مفترس',water:'نبع ماء',rock:'صخرة'}[kind])+' إلى العالم.');draw();update()}
-function log(s){feedLines.unshift('اليوم '+day+': '+s);feedLines=feedLines.slice(0,18);$('feed').innerHTML=feedLines.map(x=>'• '+x).join('<br>')}
-function draw(){
- ctx.clearRect(0,0,W,H);
- const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#39764a');g.addColorStop(1,'#1e5039');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- ctx.globalAlpha=.16;for(let i=0;i<55;i++){ctx.fillStyle=i%2?'#b8d77b':'#092f27';ctx.beginPath();ctx.arc((i*173)%W,(i*97)%H,18+(i%5)*9,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
- // winding stream
- ctx.strokeStyle='#60c8c4';ctx.lineWidth=24;ctx.globalAlpha=.45;ctx.beginPath();ctx.moveTo(0,390);ctx.bezierCurveTo(230,300,310,490,520,360);ctx.bezierCurveTo(680,260,760,330,900,220);ctx.stroke();ctx.globalAlpha=1;
- ctx.strokeStyle='#b5d78b';ctx.lineWidth=2;ctx.setLineDash([5,10]);ctx.strokeRect(8,8,W-16,H-16);ctx.setLineDash([]);
- for(const it of items){ctx.font='30px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(emoji[it.kind],it.x,it.y);if(it.kind==='grazer'||it.kind==='predator'){ctx.fillStyle='#10251b';ctx.beginPath();ctx.arc(it.x+13,it.y-16,3,0,Math.PI*2);ctx.fill()}}
- ctx.fillStyle='#eff8ed';ctx.font='14px Tahoma';ctx.textAlign='right';ctx.fillText('ORION / DAY '+day,W-20,28);
-}
-function update(){
- const count=k=>items.filter(i=>i.kind===k).length;
- $('plants').textContent=count('plant');$('grazers').textContent=count('grazer');$('predators').textContent=count('predator');$('water').textContent=count('water');
- $('dayLabel').textContent='اليوم '+day+' · السنة '+(1+Math.floor((day-1)/365));
- $('temp').textContent=temp+'°';$('tempBar').style.width=Math.max(5,Math.min(100,(temp+10)*2.5))+'%';
- const p=count('plant'),g=count('grazer'),r=count('predator'),w=count('water');
- let score=Math.max(0,100-Math.abs(p-g*2-r*3)*2-Math.max(0,g-w*2)*5-Math.max(0,r-g)*8);
- $('balance').textContent=score>75?'ممتاز':score>45?'مستقر':'مهدد';$('balanceBar').style.width=score+'%';$('balanceBar').style.background=score>75?'#8cf0b2':score>45?'#f6cf78':'#ef8878';
-}
-function tick(){
- day++;temp=Math.round(18+Math.sin(day/5)*9);
- let plants=items.filter(i=>i.kind==='plant'),grazers=items.filter(i=>i.kind==='grazer'),preds=items.filter(i=>i.kind==='predator'),waters=items.filter(i=>i.kind==='water');
- // entities move a little and age
- for(const it of items){it.age++;if(it.kind==='grazer'||it.kind==='predator'){it.x=Math.max(25,Math.min(W-25,it.x+(Math.random()-.5)*35));it.y=Math.max(30,Math.min(H-30,it.y+(Math.random()-.5)*30));}}
- // plant growth around water, limited by heat
- if(plants.length&&waters.length&&day%2===0&&plants.length<45){const source=waters[Math.floor(Math.random()*waters.length)];if(Math.random()<.55)addSilent('plant',source.x+(Math.random()-.5)*130,source.y+(Math.random()-.5)*100)}
- // grazers consume plants
- for(const a of grazers){a.hunger++;if(plants.length&&Math.random()<.42){const j=items.findIndex(x=>x.kind==='plant');if(j>=0)items.splice(j,1);a.hunger=0}}
- // predators may reduce grazers
- for(const p of preds){p.hunger++;if(grazers.length&&Math.random()<.35){const j=items.findIndex(x=>x.kind==='grazer');if(j>=0)items.splice(j,1);p.hunger=0}}
- // births when food and water are available
- if(grazers.length&&plants.length>grazers.length*2&&waters.length&&Math.random()<.35&&grazers.length<18){const a=grazers[0];addSilent('grazer',a.x+Math.random()*50-25,a.y+Math.random()*50-25);log('وُلد كائن عاشب جديد.')}
- if(plants.length>4&&day%4===0&&plants.length<45){const a=plants[Math.floor(Math.random()*plants.length)];addSilent('plant',a.x+Math.random()*60-30,a.y+Math.random()*60-30)}
- // starvation
- const dead=items.filter(i=>(i.kind==='grazer'&&i.hunger>4)||(i.kind==='predator'&&i.hunger>5));
- if(dead.length){items=items.filter(i=>!dead.includes(i));log('بعض الكائنات لم تجد غذاءً كافياً واختفت من النظام.')}
- if(day%5===0)log('تغيرت ظروف أوريون. الكائنات تتكيف مع البيئة.');
- draw();update();
-}
-function addSilent(k,x,y){items.push({kind:k,x:Math.max(25,Math.min(W-25,x)),y:Math.max(30,Math.min(H-30,y)),age:0,hunger:0,phase:0})}
-canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect();add(selected,(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)});
-document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.kind;document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x===b));$('toast').textContent='العنصر المحدد: '+b.innerText.replace(/\n/g,' ')+' · اضغط على الخريطة لإضافته.'}));
-function toggle(){running=!running;$('play').textContent=running?'⏸ إيقاف الزمن':'▶ ابدأ الزمن';if(timer)clearInterval(timer);if(running)timer=setInterval(tick,1800/Number($('speed').value))}
-$('play').onclick=toggle;$('step').onclick=()=>{if(running)toggle();tick()};
-$('speed').oninput=()=>{if(running){clearInterval(timer);timer=setInterval(tick,1800/Number($('speed').value))}};
-$('save').onclick=()=>{try{localStorage.lifecraftWorld=JSON.stringify({items,day,temp,feedLines});$('toast').textContent='تم حفظ عالمك على هذا الجهاز ✓';log('تم حفظ نسخة من الكوكب.')}catch(e){$('toast').textContent='تعذر الحفظ في هذا المتصفح.'}};
-$('reset').onclick=()=>{if(!confirm('متأكد تريد تبدأ كوكباً جديداً؟ سيتم استبدال العالم الحالي.'))return;if(running)toggle();items=[];day=1;temp=22;feedLines=['اليوم 1: عالم جديد تماماً.'];log('بدأت دورة حياة جديدة.');draw();update()};
-try{const saved=JSON.parse(localStorage.lifecraftWorld||'null');if(saved&&Array.isArray(saved.items)){items=saved.items;day=saved.day||1;temp=saved.temp||22;feedLines=saved.feedLines||feedLines}}catch(e){}
-draw();update();
+$('percentBtn').onclick=()=>{const a=Number($('part').value),b=Number($('whole').value);if($('part').value===''||$('whole').value===''||b===0){$('percentResult').textContent='أدخل قيمتين صحيحتين، والمجموع لا يكون صفراً.';return}$('percentResult').textContent='النتيجة: '+(a/b*100).toLocaleString('ar-IQ',{maximumFractionDigits:3})+'٪'};
+function countText(){const t=$('textInput').value;const words=t.trim()?t.trim().split(/\s+/u).length:0;$('words').textContent='الكلمات: '+words;$('chars').textContent='الحروف: '+t.length;$('charsNoSpace').textContent='بدون مسافات: '+t.replace(/\s/g,'').length}
+$('textInput').addEventListener('input',countText);
+$('pickBtn').onclick=()=>{const list=$('choices').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);$('pickResult').textContent=list.length?'🎯 الاختيار: '+list[Math.floor(Math.random()*list.length)]:'اكتب خيارين أو أكثر أولاً.'};
 </script>
 </body></html>
