@@ -2,18 +2,48 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071426"><title>NEXORA AI</title>
+<meta name="theme-color" content="#071426"><meta name="description" content="NEXORA AI - بحث ويب وأخبار مع إدخال صوتي وقراءة صوتية.">
+<title>NEXORA AI</title>
 <style>
 :root{color-scheme:dark;--bg:#071426;--panel:#0d1e34;--line:#1b3553;--blue:#258bff;--muted:#91a7c2}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#102e50 0,transparent 38%),var(--bg);color:#eef6ff;font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh}
 header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1100px)/2))}
-.brand{font-size:23px;font-weight:800;letter-spacing:1px;color:#fff}.brand span{color:var(--blue)}.status{font-size:12px;color:#ffca75;border:1px solid #71542c;padding:7px 11px;border-radius:20px}
-main{max-width:1000px;margin:55px auto;padding:0 20px}.hero{text-align:center;margin-bottom:35px}.orb{width:76px;height:76px;margin:0 auto 18px;border-radius:24px;background:linear-gradient(145deg,#168cff,#163c78);display:grid;place-items:center;box-shadow:0 0 55px #168cff55;font-size:34px}.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px}.hero p{color:var(--muted);margin:0}
-.workspace{background:#0a192b;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 25px 80px #0005}.chat{height:330px;padding:22px;overflow:auto}.welcome{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:620px;color:#d8e8fa;line-height:1.9}.welcome b{color:#fff}.notice{font-size:12px;color:#ffcf82;margin-top:12px}.composer{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line)}textarea{flex:1;resize:none;min-height:48px;max-height:130px;background:#10243c;color:white;border:1px solid #244361;border-radius:13px;padding:13px;font:inherit;outline:none}button{border:0;border-radius:13px;background:var(--blue);color:white;font-weight:700;padding:0 22px;font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.msg{max-width:80%;padding:12px 15px;border-radius:15px;margin:12px 0;line-height:1.8;white-space:pre-wrap}.user{background:#123e6b;margin-right:auto}.assistant{background:var(--panel);border:1px solid var(--line);margin-left:auto}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}.tile{border:1px solid var(--line);border-radius:15px;padding:16px;background:#0b1b2e}.tile b{display:block;margin-bottom:6px}.tile small{color:var(--muted);line-height:1.7}@media(max-width:650px){main{margin:35px auto}.grid{grid-template-columns:1fr}.chat{height:360px}.composer{padding:10px}button{padding:0 15px}}
+.brand{font-size:23px;font-weight:800;letter-spacing:1px}.brand span{color:var(--blue)}.status{font-size:12px;color:#9dd5ff;border:1px solid #24527b;padding:7px 11px;border-radius:20px}
+main{max-width:1000px;margin:48px auto;padding:0 20px}.hero{text-align:center;margin-bottom:30px}.orb{width:76px;height:76px;margin:0 auto 18px;border-radius:24px;background:linear-gradient(145deg,#168cff,#163c78);display:grid;place-items:center;box-shadow:0 0 55px #168cff55;font-size:34px}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px}.hero p{color:var(--muted);margin:0}
+.workspace{background:#0a192b;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 25px 80px #0005}.tools{padding:18px;display:flex;gap:9px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+input{flex:1;min-width:160px;background:#10243c;color:white;border:1px solid #244361;border-radius:13px;padding:13px;font:inherit;outline:none}
+button{border:0;border-radius:13px;background:var(--blue);color:white;font-weight:700;padding:11px 17px;font:inherit;cursor:pointer}button.secondary{background:#17304c;border:1px solid #294967}button:disabled{opacity:.5;cursor:not-allowed}
+.tabs{display:flex;gap:8px;padding:14px 18px 0}.tab{background:#122943}.tab.active{background:#1676d2}
+#results{padding:18px;min-height:180px}.hint{color:var(--muted);line-height:1.8}.result{padding:15px;margin:10px 0;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.result a{color:#8bc7ff;font-weight:700;text-decoration:none}.result p{color:#c1d2e5;line-height:1.7;margin:8px 0}.meta{font-size:12px;color:#829ab5}.error{color:#ffadad}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}.tile{border:1px solid var(--line);border-radius:15px;padding:16px;background:#0b1b2e}.tile b{display:block;margin-bottom:6px}.tile small{color:var(--muted);line-height:1.7}.foot{color:#7890aa;font-size:12px;line-height:1.8;margin:18px 4px}
+@media(max-width:650px){main{margin:32px auto}.grid{grid-template-columns:1fr}.tools{padding:12px}.tools button{flex:1}}
 </style></head>
 <body>
-<header><div class="brand">NEXORA<span> AI</span></div><div class="status">● النموذج قيد التطوير</div></header>
-<main><section class="hero"><div class="orb">✦</div><h1>ذكاء يُبنى من الصفر</h1><p>مشروع NEXORA AI لبناء نموذج لغوي عام وتطويره خطوة بخطوة.</p></section>
-<section class="workspace"><div class="chat" id="chat"><div class="welcome"><b>مرحباً بك في NEXORA AI</b><br>هذه الواجهة الأولية للمشروع. محرك الذكاء الاصطناعي لم يُدرّب أو يُربط بعد، لذلك المحادثة غير مفعّلة حالياً.<div class="notice">حالة المشروع: واجهة جاهزة مبدئياً · النموذج: قيد البناء</div></div></div><form class="composer" id="form"><textarea id="prompt" placeholder="اكتب رسالتك..." disabled></textarea><button disabled>إرسال</button></form></section>
-<section class="grid"><div class="tile"><b>🧠 محرك Transformer</b><small>بناء بنية النموذج اللغوي من الصفر.</small></div><div class="tile"><b>🔤 معالجة اللغة</b><small>إعداد الترميز للنصوص العربية والإنجليزية.</small></div><div class="tile"><b>📚 التدريب</b><small>تدريب قابل للتكرار على مجموعة بيانات موثوقة.</small></div></section>
-</main></body></html>
+<header><div class="brand">NEXORA<span> AI</span></div><div class="status">● البحث والصوت مفعّلان</div></header>
+<main>
+<section class="hero"><div class="orb">✦</div><h1>اسأل. ابحث. استمع.</h1><p>واجهة NEXORA للبحث في الويب والأخبار مع الإدخال والقراءة الصوتية.</p></section>
+<section class="workspace">
+<form class="tools" id="searchForm"><input id="query" placeholder="اكتب موضوع البحث أو الخبر..." autocomplete="off" required><button type="button" class="secondary" id="mic" title="بحث صوتي">🎙️ تحدث</button><button type="submit" id="searchBtn">بحث</button></form>
+<div class="tabs"><button class="tab active" data-type="web">🌐 مواقع الويب</button><button class="tab" data-type="news">📰 الأخبار</button></div>
+<div id="results" aria-live="polite"><div class="hint">اكتب سؤالك أو اضغط «تحدث». اختر مواقع الويب أو الأخبار، وستظهر روابط المصادر هنا.</div></div>
+</section>
+<section class="grid">
+<div class="tile"><b>🎙️ إدخال صوتي</b><small>استخدم التعرف على الكلام المتوفر في متصفحك. اختر العربية أو الإنجليزية من إعدادات لغة الجهاز.</small></div>
+<div class="tile"><b>🔊 قراءة صوتية</b><small>يقرأ NEXORA عناوين وملخصات النتائج باستخدام الأصوات المتاحة في جهازك.</small></div>
+<div class="tile"><b>🔎 بحث مباشر</b><small>بحث ويب عبر DuckDuckGo وأخبار عبر GDELT، مع روابط مباشرة للمصادر.</small></div>
+</section>
+<p class="foot">تنبيه: هذه نسخة بحث ومساعدة صوتية، وليست بعدُ نموذج NEXORA اللغوي المدرّب. جودة الصوت والمايك تعتمد على المتصفح والجهاز. نتائج البحث والأخبار من جهات خارجية وقد تتطلب التحقق من المصدر الأصلي.</p>
+</main>
+<script>
+const form=document.getElementById('searchForm'),query=document.getElementById('query'),results=document.getElementById('results'),mic=document.getElementById('mic'),searchBtn=document.getElementById('searchBtn');
+let type='web',lastResults=[];
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');type=btn.dataset.type;}));
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function speak(text){if(!('speechSynthesis'in window)){alert('القراءة الصوتية غير مدعومة في هذا المتصفح.');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0600-\u06FF]/.test(text)?'ar':'en-US';u.rate=0.95;speechSynthesis.speak(u);}
+form.addEventListener('submit',async e=>{e.preventDefault();const q=query.value.trim();if(q.length<2)return;results.innerHTML='<div class="hint">جاري البحث...</div>';searchBtn.disabled=true;try{const r=await fetch('/api/search?'+new URLSearchParams({q,type}));const data=await r.json();if(!r.ok)throw new Error(data.error||'فشل البحث');lastResults=data.results||[];if(!lastResults.length){results.innerHTML='<div class="hint">ما حصلت نتائج. جرّب كلمات بحث ثانية.</div>';return;}results.innerHTML=lastResults.map((x,i)=>'<article class="result"><a href="'+escapeHtml(x.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(x.title)+'</a><p>'+escapeHtml(x.snippet)+'</p><div class="meta">'+escapeHtml(x.source)+' '+escapeHtml(x.date||'')+'</div><button class="secondary readOne" data-index="'+i+'">🔊 اقرأ</button></article>').join('');}catch(err){results.innerHTML='<div class="error">'+escapeHtml(err.message)+'</div>';}finally{searchBtn.disabled=false;}});
+results.addEventListener('click',e=>{const b=e.target.closest('.readOne');if(!b)return;const x=lastResults[Number(b.dataset.index)];if(x)speak(x.title+'. '+x.snippet);});
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){const recognition=new SpeechRecognition();recognition.lang='ar-IQ';recognition.interimResults=false;recognition.maxAlternatives=1;mic.addEventListener('click',()=>{mic.disabled=true;mic.textContent='🎙️ أسمعك...';try{recognition.start();}catch(e){mic.disabled=false;mic.textContent='🎙️ تحدث';}});recognition.onresult=e=>{query.value=e.results[0][0].transcript;form.requestSubmit();};recognition.onerror=()=>{results.innerHTML='<div class="error">ما كدرت ألتقط الصوت. تأكد من إذن المايكروفون.</div>';};recognition.onend=()=>{mic.disabled=false;mic.textContent='🎙️ تحدث';};}else{mic.addEventListener('click',()=>alert('التعرف على الكلام غير مدعوم هنا. جرّب Chrome أو متصفحاً يدعمه.'));mic.title='غير مدعوم في هذا المتصفح';}
+</script>
+</body></html>
