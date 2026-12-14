@@ -1,0 +1,84 @@
+{
+  "version": "0.1.0",
+  "note": "Catalog entries only. No live API connections are active in this static MVP.",
+  "sources": [
+    {
+      "id": "google-safe-browsing",
+      "name": "Google Safe Browsing",
+      "category": [
+        "phishing",
+        "malware",
+        "unwanted"
+      ],
+      "integration_status": "not_connected",
+      "auth": "API key",
+      "official_url": "https://developers.google.com/safe-browsing"
+    },
+    {
+      "id": "virustotal",
+      "name": "VirusTotal",
+      "category": [
+        "url",
+        "domain",
+        "ip",
+        "file-reputation"
+      ],
+      "integration_status": "not_connected",
+      "auth": "API key; plan and rate limits apply",
+      "official_url": "https://docs.virustotal.com/"
+    },
+    {
+      "id": "phishtank",
+      "name": "PhishTank",
+      "category": [
+        "phishing-url"
+      ],
+      "integration_status": "not_connected",
+      "auth": "API access subject to provider terms",
+      "official_url": "https://phishtank.org/"
+    },
+    {
+      "id": "openphish",
+      "name": "OpenPhish",
+      "category": [
+        "phishing-url"
+      ],
+      "integration_status": "not_connected",
+      "auth": "Community or commercial feed; check terms",
+      "official_url": "https://openphish.com/"
+    },
+    {
+      "id": "urlhaus",
+      "name": "URLhaus",
+      "category": [
+        "malware-distribution-url"
+      ],
+      "integration_status": "not_connected",
+      "auth": "Auth key for community API; fair-use and commercial terms apply",
+      "official_url": "https://urlhaus.abuse.ch/api/"
+    },
+    {
+      "id": "threatfox",
+      "name": "ThreatFox",
+      "category": [
+        "malware-ioc",
+        "domain",
+        "ip",
+        "url"
+      ],
+      "integration_status": "not_connected",
+      "auth": "API access and usage policy apply",
+      "official_url": "https://threatfox.abuse.ch/"
+    }
+  ],
+  "future_registry_schema": {
+    "id": "unique-provider-id",
+    "name": "Provider name",
+    "category": [
+      "phishing-url"
+    ],
+    "integration_status": "not_connected|connected|degraded|disabled",
+    "auth": "none|api-key|subscription",
+    "official_url": "https://provider.example"
+  }
+}
