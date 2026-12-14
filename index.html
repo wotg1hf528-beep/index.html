@@ -23,14 +23,7 @@
 <label class="mode-option"><input type="radio" name="mode" value="advanced"><b>متقدم</b><small>تنبيهات أكثر عند وجود إشارات خطر.</small></label>
 <label class="mode-option"><input type="radio" name="mode" value="strict"><b>أقصى حماية</b><small>يوقف الانتقال مؤقتاً ويطلب تأكيداً عند الاشتباه.</small></label>
 </div></div>
-<div style="margin-top:20px"><h2>مصادر معلومات التهديدات</h2><p class="sub">كتالوج أولي لمصادر معروفة. الاتصال الفعلي يحتاج خادماً ومفاتيح API وشروط استخدام.</p><div class="sub" style="margin:0 0 10px;color:#63e0f0">6 مصادر مسجلة · 0 متصلة فعلياً · الهدف: 150+ مصدر موثّق</div><div class="source-grid">
-<div class="source"><b>Google Safe Browsing</b><small class="source-state">غير متصل حالياً</small></div>
-<div class="source"><b>VirusTotal</b><small class="source-state">غير متصل حالياً</small></div>
-<div class="source"><b>PhishTank</b><small class="source-state">غير متصل حالياً</small></div>
-<div class="source"><b>OpenPhish</b><small class="source-state">غير متصل حالياً</small></div>
-<div class="source"><b>URLhaus</b><small class="source-state">غير متصل حالياً</small></div>
-<div class="source"><b>ThreatFox</b><small class="source-state">غير متصل حالياً</small></div>
-</div></div>
+<div style="margin-top:20px"><h2>مصادر معلومات التهديدات</h2><p class="sub">كتالوج أولي لمصادر معروفة. الاتصال الفعلي يحتاج خادماً ومفاتيح API وشروط استخدام.</p><div class="sub" id="sourceSummary" style="margin:0 0 10px;color:#63e0f0">جارٍ تحميل سجل المصادر...</div><input id="sourceSearch" type="search" placeholder="ابحث عن مصدر أو نوع تهديد" aria-label="ابحث في مصادر التهديدات" style="width:100%;background:#07182b;border:1px solid #285174;color:var(--text);padding:11px;border-radius:10px;margin-bottom:10px"><div class="source-grid" id="sourceGrid"><div class="empty">جارٍ تحميل السجل...</div></div></div>
 <div class="history"><h2>آخر الفحوصات</h2><p class="sub">سجل محفوظ محلياً على هذا الجهاز.</p><div class="history-list" id="history"><div class="empty">لا توجد فحوصات بعد.</div></div></div>
 </section>
 <aside class="card"><h2>أدوات NEXORA</h2><p class="sub">مزايا الحماية الأساسية</p><div class="features">
@@ -57,6 +50,18 @@ const words=['login','verify','wallet','password','signin','account','secure','g
 if((full.match(/-/g)||[]).length>=4){risk+=8;reasons.push('اسم النطاق يحتوي عدداً كبيراً من الشرطات.')}
 if(!reasons.length)reasons.push('لم نعثر على مؤشرات مريبة ضمن القواعد المحلية المحدودة.');
 risk=Math.min(100,risk);return{level:risk>=45?'danger':risk>=20?'warn':'safe',score:risk,reasons,host};}
+let sourceEntries=[];
+function renderSources(){
+ const q=($('sourceSearch')?.value||'').trim().toLowerCase();
+ const list=sourceEntries.filter(s=>(s.name+' '+(s.category||[]).join(' ')+' '+s.id).toLowerCase().includes(q));
+ const connected=sourceEntries.filter(s=>s.integration_status==='connected').length;
+ $('sourceSummary').textContent=sourceEntries.length+' مصادر مسجلة · '+connected+' متصلة فعلياً · الهدف: 150+ مصدر موثّق';
+ const grid=$('sourceGrid');grid.replaceChildren();
+ if(!list.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='لا توجد نتائج مطابقة.';grid.append(empty);return}
+ list.forEach(s=>{const card=document.createElement('div');card.className='source';const name=document.createElement('b');name.textContent=s.name;const state=document.createElement('small');state.className='source-state';state.textContent=s.integration_status==='connected'?'متصل':s.integration_status==='degraded'?'يواجه مشكلة':s.integration_status==='disabled'?'معطّل':'غير متصل حالياً';const category=document.createElement('small');category.textContent=(s.category||[]).join(' · ');card.append(name,state,category);grid.append(card)});
+}
+fetch('./sources/registry.json').then(r=>{if(!r.ok)throw new Error('registry unavailable');return r.json()}).then(data=>{sourceEntries=Array.isArray(data.sources)?data.sources:[];renderSources()}).catch(()=>{$('sourceSummary').textContent='تعذّر تحميل سجل المصادر.';$('sourceGrid').textContent='السجل غير متاح حالياً.'});
+$('sourceSearch').addEventListener('input',renderSources);
 function renderHistory(){let a=[];try{a=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{}$('history').innerHTML='';if(!a.length){$('history').innerHTML='<div class="empty">لا توجد فحوصات بعد.</div>';return}a.slice(0,6).forEach(x=>{let d=document.createElement('div');d.className='history-item';let s=document.createElement('span');s.textContent=x.host;let b=document.createElement('b');b.textContent=x.level==='danger'?'خطر محتمل':x.level==='warn'?'تحذير':'مؤشرات قليلة';b.className=x.level;d.append(s,b);$('history').append(d)})}
 $('scanForm').addEventListener('submit',e=>{e.preventDefault();let raw=$('url').value.trim();let r=inspect(raw);let box=$('result');box.className='result show';let grade=r.level==='danger'?'خطر محتمل':r.level==='warn'?'يحتاج انتباه':'مؤشرات قليلة';box.innerHTML='<div class="result-top"><div><b>'+grade+'</b><div class="sub" style="margin:3px 0 0">'+(r.host||'رابط غير صالح')+'</div></div><div class="score">'+r.score+'/100</div></div><ul class="reasons">'+r.reasons.map(x=>'<li>'+x.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</li>').join('')+'</ul><p class="sub" style="margin:12px 0 0">تقييم استدلالي محلي وليس فحصاً شاملاً أو تأكيداً لسلامة الموقع.</p>';let hist=[];try{hist=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{}hist.unshift({host:r.host||raw,level:r.level,at:Date.now()});localStorage.setItem(KEY,JSON.stringify(hist.slice(0,20)));renderHistory()});
 $('protection').addEventListener('change',()=>{const enabled=$('protection').checked;localStorage.setItem('nexora_extension_hint',enabled?'1':'0');if(enabled)alert('هذا المفتاح يحفظ اختيارك في الموقع فقط. فعّل الإضافة أيضاً من قائمة إضافات المتصفح.');});
