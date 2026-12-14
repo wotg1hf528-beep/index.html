@@ -1,42 +1,18 @@
-# NEXORA AI
+# NEXORA Roblox Scripts
 
-NEXORA AI is an educational from-scratch language-model project. The first milestone is a small decoder-only Transformer trained on a curated text corpus. It is **not** a ChatGPT-scale model and the website chat stays disabled until a trained model and safe inference service exist.
+NEXORA is an Arabic-first discovery hub for legitimate Roblox Studio development resources.
 
-## Project layout
-- `index.html`: Arabic project landing page (static Vercel deployment).
-- `model.py`: small causal Transformer implementation in PyTorch.
-- `train.py`: training loop for a character-level prototype.
-- `generate.py`: text generation from a saved checkpoint.
-- `data/train.txt`: add a legally usable, high-quality text corpus here (not committed).
+## Current features
+- Responsive Arabic RTL landing page and script catalogue.
+- Category filters for GUI, movement, in-game combat systems, data, NPCs, and developer tools.
+- Search assistant that queries web sources through the project's server-side `/api/search` endpoint.
+- Source links are shown for manual review.
 
-## Local setup
-Python 3.10+ is recommended. A CPU can run a tiny experiment, but training is slow and output quality will be limited. An 8 GB RAM laptop should start with the small defaults in `train.py`.
+## Important scope
+This project is for Roblox Studio development in games the user owns or is authorized to build. It does not provide exploit executors, cheating scripts, anti-cheat bypasses, or unauthorized access tools.
 
-```bash
-python -m venv .venv
-# Windows:
-.venv\\Scripts\\activate
-# Linux/macOS:
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+## Current limitations
+The assistant is a search-and-discovery interface, not a trained generative AI model. Search results are not security-audited. Review source code, license, and permissions before using any repository.
 
-Place plain UTF-8 training text in `data/train.txt`, then run:
-
-```bash
-python train.py
-python generate.py --prompt "مرحبا"
-```
-
-## Important limitations
-- The initial model is a tiny character-level research prototype, not a production assistant.
-- It learns patterns from the training corpus; it does not automatically gain factual knowledge or reliable reasoning.
-- Do not train on private conversations, personal data, copyrighted material without permission, or untrusted scraped dumps.
-- Evaluate on held-out text before changing model size. Keep a backup of checkpoints.
-- The web interface is intentionally non-interactive until inference is implemented and deployed safely.
-
-## Milestones
-1. Reproducible tiny model and training pipeline.
-2. Curated Arabic/English corpus, tokenizer improvements, validation metrics.
-3. Better architecture and instruction-tuning experiments.
-4. Inference API, moderation, rate limits, and website integration.
+## Deploy
+Connected to Vercel and deployed from the `main` branch.
