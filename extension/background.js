@@ -1,0 +1,2 @@
+chrome.runtime.onInstalled.addListener(()=>{chrome.storage.local.set({protectionEnabled:true});chrome.action.setBadgeText({text:"ON"});chrome.action.setBadgeBackgroundColor({color:"#168ce0"});});
+chrome.runtime.onMessage.addListener((msg,sender,sendResponse)=>{if(msg&&msg.type==="SET_PROTECTION"){chrome.storage.local.set({protectionEnabled:!!msg.enabled});chrome.action.setBadgeText({text:msg.enabled?"ON":"OFF"});sendResponse({ok:true});}if(msg&&msg.type==="GET_PROTECTION"){chrome.storage.local.get({protectionEnabled:true},v=>sendResponse(v));return true;}});
